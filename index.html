@@ -53,13 +53,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
     flex-wrap: wrap;
   }
-  .apoio-actions {
+  .header-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
   }
   .btn-apoia {
@@ -75,8 +75,10 @@
     font-size: 1.08rem;
     text-decoration: none;
     box-shadow: var(--shadow);
-    transition: transform .15s ease, border-color .15s ease, filter .15s ease;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease, filter .15s ease;
     white-space: nowrap;
+    cursor: pointer;
+    font-family: inherit;
   }
   .btn-apoia:hover, .btn-apoia:focus-visible {
     transform: translateY(-1px);
@@ -84,29 +86,69 @@
     filter: brightness(1.06);
     outline: none;
   }
-  .pix-box {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 14px 8px 8px;
-    border-radius: 16px;
+  .btn-pix {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(10, 20, 26, .65);
+    display: grid;
+    place-items: center;
+    padding: 16px;
+  }
+  .modal-backdrop[hidden] { display: none; }
+  .modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
     background: var(--surface);
+    color: var(--text);
     border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px 20px;
+    text-align: center;
     box-shadow: var(--shadow);
   }
-  .pix-box img {
-    width: 64px;
-    height: 64px;
-    border-radius: 10px;
-    background: #fff;
-    padding: 4px;
-    display: block;
-    object-fit: contain;
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
   }
-  .pix-label {
-    font-weight: 700;
-    font-size: .92rem;
-    line-height: 1.25;
+  .modal-close:hover, .modal-close:focus-visible {
+    border-color: var(--accent);
+    outline: none;
+  }
+  .modal-card h2 {
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+  }
+  .modal-card p {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  .modal-card img {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 12px;
+    background: #fff;
+    padding: 8px;
   }
   .search {
     position: sticky; top: 0; z-index: 5;
@@ -151,14 +193,13 @@
   <header>
     <div class="header-top">
       <div class="logo"><span class="mark">+</span> Hub Médico</div>
-      <div class="apoio-actions">
+      <div class="header-actions">
+        <button id="btn-pix" class="btn-apoia btn-pix" type="button" aria-haspopup="dialog" aria-controls="pix-modal">
+          Pix do cafezinho 😁😁😁
+        </button>
         <a class="btn-apoia" href="https://apoia.se/sitesdodrjaozin" target="_blank" rel="noopener noreferrer">
           ☕ Me paga um café!
         </a>
-        <div class="pix-box">
-          <img src="qrcode-pix.png" alt="QR Code Pix do cafezinho">
-          <span class="pix-label">Pix do cafezinho<br>😁😁😁</span>
-        </div>
       </div>
     </div>
     <p>Acesso rápido aos meus sites e ferramentas médicas.</p>
@@ -174,7 +215,21 @@
   <footer>Hub Médico · uso como apoio; confira sempre as fontes clínicas.</footer>
 </div>
 
+<div id="pix-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pix-title" hidden>
+  <div class="modal-card">
+    <button id="pix-close" class="modal-close" type="button" aria-label="Fechar QR Code Pix">×</button>
+    <h2 id="pix-title">Pix do cafezinho 😁😁😁</h2>
+    <p>Escaneie o QR Code abaixo no app do seu banco.</p>
+    <img src="./qrcode-pix.png" alt="QR Code Pix do cafezinho">
+  </div>
+</div>
+
 <script>
+  /* Para adicionar um site, copie um bloco abaixo e preencha.
+     Exemplo:
+     { nome: "Prontim", descricao: "Prescrições e protocolos clínicos.",
+       url: "https://exemplo.com", icone: "💊", categoria: "Prescrição" },
+  */
   const SITES = [
     { nome: "Prontim", descricao: "Evolução e prescrição rápida: estrutura evoluções, calcula doses e monta prescrições para plantão, PS, UTI e APS.",
       url: "https://jaodoscodigo.github.io/prontim/", icone: "📋", categoria: "Evolução e prescrição" },
@@ -224,9 +279,29 @@
 
   q.addEventListener("input", render);
   render();
+
+  const btnPix = document.getElementById("btn-pix");
+  const pixModal = document.getElementById("pix-modal");
+  const pixClose = document.getElementById("pix-close");
+
+  function openPixModal() {
+    pixModal.hidden = false;
+    pixClose.focus();
+  }
+
+  function closePixModal() {
+    pixModal.hidden = true;
+    btnPix.focus();
+  }
+
+  btnPix.addEventListener("click", openPixModal);
+  pixClose.addEventListener("click", closePixModal);
+  pixModal.addEventListener("click", (e) => {
+    if (e.target === pixModal) closePixModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !pixModal.hidden) closePixModal();
+  });
 </script>
 </body>
 </html>
-```[cite: 1, 2, 3]
-
-Queres que eu adicione também um botão de copiar chave Pix ao lado do QR Code?
