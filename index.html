@@ -59,17 +59,23 @@
   .btn-apoia {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 12px 22px;
+    gap: 10px;
+    padding: 15px 28px;
     border-radius: 999px;
-    background: #eb4a3b;
-    color: #fff;
-    font-weight: 600;
-    font-size: 1rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    font-weight: 700;
+    font-size: 1.08rem;
     text-decoration: none;
     box-shadow: var(--shadow);
-    transition: transform .15s ease, filter .15s ease;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
     white-space: nowrap;
+  }
+  .btn-apoia:hover, .btn-apoia:focus-visible {
+    transform: translateY(-1px);
+    border-color: var(--accent);
+    outline: none;
   }
   .btn-apoia:hover, .btn-apoia:focus-visible {
     transform: translateY(-1px);
