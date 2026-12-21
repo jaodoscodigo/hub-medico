@@ -53,6 +53,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .apoio-actions {
+    display: flex;
+    align-items: center;
     gap: 12px;
     flex-wrap: wrap;
   }
@@ -69,18 +75,38 @@
     font-size: 1.08rem;
     text-decoration: none;
     box-shadow: var(--shadow);
-    transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    transition: transform .15s ease, border-color .15s ease, filter .15s ease;
     white-space: nowrap;
   }
   .btn-apoia:hover, .btn-apoia:focus-visible {
     transform: translateY(-1px);
     border-color: var(--accent);
-    outline: none;
-  }
-  .btn-apoia:hover, .btn-apoia:focus-visible {
-    transform: translateY(-1px);
     filter: brightness(1.06);
     outline: none;
+  }
+  .pix-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px 8px 8px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .pix-box img {
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+    background: #fff;
+    padding: 4px;
+    display: block;
+    object-fit: contain;
+  }
+  .pix-label {
+    font-weight: 700;
+    font-size: .92rem;
+    line-height: 1.25;
   }
   .search {
     position: sticky; top: 0; z-index: 5;
@@ -125,9 +151,15 @@
   <header>
     <div class="header-top">
       <div class="logo"><span class="mark">+</span> Hub Médico</div>
-      <a class="btn-apoia" href="https://apoia.se/sitesdodrjaozin" target="_blank" rel="noopener noreferrer">
-        ☕ Me paga um café!
-      </a>
+      <div class="apoio-actions">
+        <a class="btn-apoia" href="https://apoia.se/sitesdodrjaozin" target="_blank" rel="noopener noreferrer">
+          ☕ Me paga um café!
+        </a>
+        <div class="pix-box">
+          <img src="qrcode-pix.png" alt="QR Code Pix do cafezinho">
+          <span class="pix-label">Pix do cafezinho<br>😁😁😁</span>
+        </div>
+      </div>
     </div>
     <p>Acesso rápido aos meus sites e ferramentas médicas.</p>
   </header>
@@ -143,11 +175,6 @@
 </div>
 
 <script>
-  /* Para adicionar um site, copie um bloco abaixo e preencha.
-     Exemplo:
-     { nome: "Prontim", descricao: "Prescrições e protocolos clínicos.",
-       url: "https://exemplo.com", icone: "💊", categoria: "Prescrição" },
-  */
   const SITES = [
     { nome: "Prontim", descricao: "Evolução e prescrição rápida: estrutura evoluções, calcula doses e monta prescrições para plantão, PS, UTI e APS.",
       url: "https://jaodoscodigo.github.io/prontim/", icone: "📋", categoria: "Evolução e prescrição" },
@@ -200,3 +227,6 @@
 </script>
 </body>
 </html>
+```[cite: 1, 2, 3]
+
+Queres que eu adicione também um botão de copiar chave Pix ao lado do QR Code?
