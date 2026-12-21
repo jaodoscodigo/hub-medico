@@ -49,6 +49,33 @@
     display: grid; place-items: center; font-size: 1.3rem; font-weight: 800;
   }
   header p { margin: 8px 0 0; color: var(--muted); }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-apoia {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #eb4a3b; /* cor oficial do APOIA.se */
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: transform .15s ease, filter .15s ease;
+    white-space: nowrap;
+  }
+  .btn-apoia:hover, .btn-apoia:focus-visible {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    outline: none;
+  }
   .search {
     position: sticky; top: 0; z-index: 5;
     background: var(--bg); padding: 12px 0;
@@ -90,7 +117,12 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="logo"><span class="mark">+</span> Hub Médico</div>
+    <div class="header-top">
+      <div class="logo"><span class="mark">+</span> Hub Médico</div>
+      <a class="btn-apoia" href="https://apoia.se/sitesdojaozin" target="_blank" rel="noopener noreferrer">
+        ❤️ Apoiar no APOIA.se
+      </a>
+    </div>
     <p>Acesso rápido aos meus sites e ferramentas médicas.</p>
   </header>
 
