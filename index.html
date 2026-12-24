@@ -158,6 +158,16 @@
     background: var(--accent-soft); color: var(--accent);
     padding: 2px 10px; border-radius: 999px; margin-top: 6px;
   }
+  .btn[hidden] { display: none; }
+  #report-modal { max-width: 480px; text-align: left; }
+  #report-modal h2 { padding-right: 36px; }
+  #report-modal textarea {
+    width: 100%; min-height: 140px; resize: vertical; margin: 0 0 12px;
+    padding: 12px; font: inherit; color: var(--text); background: var(--bg);
+    border: 1px solid var(--border); border-radius: 12px;
+  }
+  #report-modal textarea:focus { border-color: var(--accent); outline: 2px solid var(--accent-soft); }
+  #report-status:not(:empty) { margin: 12px 0 0; }
   footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: .82rem; }
 </style>
 </head>
@@ -174,6 +184,9 @@
           <img src="data:image/png;base64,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" alt="" width="24" height="24">
           Alguma sugestão? Fala comigo no instagram!
         </a>
+        <button id="btn-report" class="btn" type="button" aria-haspopup="dialog" aria-controls="report-modal" hidden>
+          Caso queira reportar erros ou sugerir melhorias, clique aqui
+        </button>
       </div>
     </div>
   </header>
@@ -188,6 +201,18 @@
   <h2 id="pix-title">Obrigado! 🥹</h2>
   <p>Escaneie o QR Code abaixo no app do seu banco.</p>
   <img src="./qrcode-pix.png" alt="QR Code Pix do cafezinho" loading="lazy">
+</dialog>
+
+<dialog id="report-modal" class="modal-card" aria-labelledby="report-title">
+  <button id="report-close" class="modal-close" type="button" aria-label="Fechar">×</button>
+  <h2 id="report-title">Erros e sugestões</h2>
+  <p>Conte o que aconteceu ou o que pode melhorar. Não inclua dados de pacientes.</p>
+  <form id="report-form">
+    <textarea name="message" required maxlength="3000" aria-label="Sua mensagem"></textarea>
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
+    <button class="btn btn-pix" type="submit">Enviar</button>
+    <p id="report-status" role="status"></p>
+  </form>
 </dialog>
 
 <script>
@@ -247,6 +272,36 @@
     const r = pixModal.getBoundingClientRect();
     const fora = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
     if (e.target === pixModal && fora) pixModal.close();
+  });
+
+  // Cole aqui a chave do web3forms.com. Sem ela, o botão fica escondido.
+  const WEB3FORMS_KEY = "";
+
+  const reportBtn = document.getElementById("btn-report");
+  const reportModal = document.getElementById("report-modal");
+  const reportForm = document.getElementById("report-form");
+  const reportStatus = document.getElementById("report-status");
+  reportBtn.hidden = !WEB3FORMS_KEY;
+  reportBtn.addEventListener("click", () => { reportStatus.textContent = ""; reportModal.showModal(); });
+  document.getElementById("report-close").addEventListener("click", () => reportModal.close());
+  reportForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const send = reportForm.querySelector('[type="submit"]');
+    const data = new FormData(reportForm);
+    data.append("access_key", WEB3FORMS_KEY);
+    data.append("subject", "Hub Médico: erro ou sugestão");
+    send.disabled = true;
+    reportStatus.textContent = "Enviando...";
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
+      const json = await res.json();
+      if (!json.success) throw new Error();
+      reportForm.reset();
+      reportStatus.textContent = "Mensagem enviada. Obrigado!";
+    } catch {
+      reportStatus.textContent = "Não foi possível enviar. Tente de novo ou fale comigo no Instagram.";
+    }
+    send.disabled = false;
   });
 </script>
 </body>
